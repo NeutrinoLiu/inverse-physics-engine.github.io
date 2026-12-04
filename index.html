@@ -96,7 +96,7 @@ section[id]{scroll-margin-top:24px}
 <div class="page"><header class="hdr"><h1 class="title">IPE: Inverse Physics Engine for Video</h1><p class="authors"><span><a href="https://nuochen1203.github.io/" target="_blank" rel="noopener">Nuo Chen</a><sup>1</sup></span>, <span><a href="https://neutrinoliu.github.io/" target="_blank" rel="noopener">Bangya Liu</a><sup>2</sup></span>, <span><a href="https://jzh15.github.io/" target="_blank" rel="noopener">Jian Zhang</a><sup>1</sup></span>, <span><a href="https://www.guandaoyang.com/" target="_blank" rel="noopener">Guandao Yang</a><sup>3</sup></span>, <span><a href="https://delta-lab-ai.github.io/" target="_blank" rel="noopener">Wuyang Chen</a><sup>4</sup></span>, <span><a href="https://vita-group.space/pi/" target="_blank" rel="noopener">Atlas Wang</a><sup>3</sup></span>, <span><a href="https://geometry.stanford.edu/members/guibas/" target="_blank" rel="noopener">Leonidas Guibas</a><sup>5</sup></span>, <span><a href="https://profiles.stanford.edu/gordon-wetzstein" target="_blank" rel="noopener">Gordon Wetzstein</a><sup>5</sup></span>, <span><a href="https://zhiwenfan.github.io/" target="_blank" rel="noopener">Zhiwen Fan</a><sup>1</sup></span></p><p class="affs"><span><sup>1</sup>PHAI Lab, TAMU</span> <span><sup>2</sup>2077AI</span> <span><sup>3</sup>UT Austin</span> <span><sup>4</sup>SFU</span> <span><sup>5</sup>Stanford</span></p><div class="btns"><a class="btn" href="https://github.com/phai-lab/IPE" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a><a class="btn" href="https://arxiv.org/abs/2612.06280" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>arXiv</a><a class="btn" href="https://huggingface.co/nnuochen/IPE" target="_blank" rel="noopener"><i class="fa-solid fa-face-smile"></i>Hugging Face</a></div></header>
 <div class="frame vw"><video class="trailer" id="overview" controls playsinline preload="metadata" poster="assets/img/ipe_overview_poster.jpg" aria-label="Overview video of IPE"><source src="assets/video/ipe_overview.mp4" type="video/mp4"></video><div class="ld" aria-hidden="true"><i></i></div></div>
 <div class="cols"><nav aria-label="Sections"><button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Task</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="navp" id="navp">
-<ul class="nl"><li class="dot" aria-hidden="true"></li><li><a href="#task">Task</a></li><li><a href="#data">Data</a></li><li class="sub"><a href="#ipe-real">IPE-Real</a></li><li class="sub"><a href="#benchmarks">Benchmarks</a></li><li><a href="#results">Results</a></li><li><a href="#intuition">Intuition</a></li><li class="sub"><a href="#prior">Appearance prior</a></li><li class="sub"><a href="#likelihood">Kinematic likelihood</a></li><li><a href="#method">Method</a></li></ul>
+<ul class="nl"><li class="dot" aria-hidden="true"></li><li><a href="#task">Task</a></li><li><a href="#intuition">Intuition</a></li><li class="sub"><a href="#prior">Appearance prior</a></li><li class="sub"><a href="#likelihood">Kinematic likelihood</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li class="sub"><a href="#ipe-real">IPE-Real</a></li><li class="sub"><a href="#benchmarks">Benchmarks</a></li><li><a href="#results">Results</a></li></ul>
 <div class="orgs-v"><a class="inst" href="https://phai-lab.github.io/" target="_blank" rel="noopener">PHAI Lab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></nav><main>
 <section id="task"><p class="kicker">Task</p><h2 class="h2" style="margin:6px 0 10px">Density, friction and stiffness from a single video</h2><p class="muted sl">Can we recover an object's physical properties from a video? Should it come from visual priors? Kinematic cues?</p>
 <div class="taskio">
@@ -114,6 +114,22 @@ section[id]{scroll-margin-top:24px}
         <figure class="tk"><img src="assets/task/d_stiffness.png" width="960" height="640" loading="lazy" alt="Two blocks under the same ball, one squashed and one keeping its shape"><figcaption><b>Stiffness E</b>Resistance to deformation. It sets how far an object gives under load.</figcaption></figure>
       </div>
       </div>
+</section>
+<section id="intuition"><p class="kicker">Intuition</p><h2 class="h2" style="margin:6px 0 14px">Appearance prior and kinematic likelihood</h2><figure class="epi"><blockquote><p>Perceptions may be compared with hypotheses in science.</p></blockquote><figcaption>R. L. Gregory, &ldquo;Perceptions as hypotheses,&rdquo; 1980</figcaption></figure><p class="muted sl">The clips below show the same tin with two different hidden loads. Appearance alone cannot tell the two densities apart. How the tin moves in a collision can.</p>
+<div class="zz">
+        <div class="zz-m svid"><video class="intuition-clip" muted playsinline loop preload="metadata" poster="assets/img/intuition_tins_poster.jpg" src="assets/video/intuition_tins.mp4"></video></div>
+        <div class="zz-t"><h3 id="prior">Appearance prior</h3><p>The closed tin weighs 24.3 g in one clip and 539.6 g in the other. A single frame cannot tell them apart, so the appearance prior gives both nearly the same broad range of density.</p></div>
+      </div>
+      <div class="zz rev">
+        <div class="zz-m svid"><video class="intuition-clip" muted playsinline loop preload="metadata" poster="assets/img/intuition_tins_motion_poster.jpg" src="assets/video/intuition_tins_motion.mp4"></video></div>
+        <div class="zz-t"><h3 id="likelihood">Kinematic likelihood</h3><p>In both clips the tin slides into the same reference block, and the collision plays out differently for the two loads. The kinematic likelihood reads that difference. The posteriors separate in the right order: the heavier load reads denser.</p></div>
+      </div>
+</section>
+<section id="method"><p class="kicker">Method</p><h2 class="h2" style="margin:6px 0 10px">Bayesian fusion</h2><p class="muted sl">An appearance prior times a kinematic likelihood, in a shared latent space.</p>
+<figure class="panel figbox figanim" id="figanim">
+        <div class="fa-stage ipefig"><svg id="figm" width="759" height="271" viewBox="0 0 759 271" role="img" aria-label="Method figure of the paper"></svg></div>
+        <ol class="fa-steps" aria-label="Steps"><li data-s="1">Input video</li><li data-s="2">Kinematic likelihood</li><li data-s="3">Appearance prior</li><li data-s="4">Per-cell product</li><li data-s="5">Dense property maps</li></ol>
+      </figure>
 </section>
 <section id="data"><p class="kicker">Data</p><h2 class="h2" style="margin:6px 0 10px">Real clips with measured ground truth</h2><p class="muted sl">IPE-Real evaluates IPE on 364 real clips with physically measured ground truth, recorded in three setups so that only the interaction reveals the property. Measurement devices provide the ground truth for all three properties.</p>
 <h3 class="rh" id="ipe-real">IPE-Real, test</h3>
@@ -170,22 +186,6 @@ section[id]{scroll-margin-top:24px}
         </div>
       </figure>
 <div class="wrows" id="wildrows"></div>
-</section>
-<section id="intuition"><p class="kicker">Intuition</p><h2 class="h2" style="margin:6px 0 14px">Appearance prior and kinematic likelihood</h2><figure class="epi"><blockquote><p>Perceptions may be compared with hypotheses in science.</p></blockquote><figcaption>R. L. Gregory, &ldquo;Perceptions as hypotheses,&rdquo; 1980</figcaption></figure><p class="muted sl">The clips below show the same tin with two different hidden loads. Appearance alone cannot tell the two densities apart. How the tin moves in a collision can.</p>
-<div class="zz">
-        <div class="zz-m svid"><video class="intuition-clip" muted playsinline loop preload="metadata" poster="assets/img/intuition_tins_poster.jpg" src="assets/video/intuition_tins.mp4"></video></div>
-        <div class="zz-t"><h3 id="prior">Appearance prior</h3><p>The closed tin weighs 24.3 g in one clip and 539.6 g in the other. A single frame cannot tell them apart, so the appearance prior gives both nearly the same broad range of density.</p></div>
-      </div>
-      <div class="zz rev">
-        <div class="zz-m svid"><video class="intuition-clip" muted playsinline loop preload="metadata" poster="assets/img/intuition_tins_motion_poster.jpg" src="assets/video/intuition_tins_motion.mp4"></video></div>
-        <div class="zz-t"><h3 id="likelihood">Kinematic likelihood</h3><p>In both clips the tin slides into the same reference block, and the collision plays out differently for the two loads. The kinematic likelihood reads that difference. The posteriors separate in the right order: the heavier load reads denser.</p></div>
-      </div>
-</section>
-<section id="method"><p class="kicker">Method</p><h2 class="h2" style="margin:6px 0 10px">Bayesian fusion</h2><p class="muted sl">An appearance prior times a kinematic likelihood, in a shared latent space.</p>
-<figure class="panel figbox figanim" id="figanim">
-        <div class="fa-stage ipefig"><svg id="figm" width="759" height="271" viewBox="0 0 759 271" role="img" aria-label="Method figure of the paper"></svg></div>
-        <ol class="fa-steps" aria-label="Steps"><li data-s="1">Input video</li><li data-s="2">Kinematic likelihood</li><li data-s="3">Appearance prior</li><li data-s="4">Per-cell product</li><li data-s="5">Dense property maps</li></ol>
-      </figure>
 </section>
 <section id="bibtex"><p class="kicker">Citation</p><h2 class="h2" style="margin:6px 0 10px">BibTeX</h2><div class="bib"><button class="bibc" type="button" aria-label="Copy BibTeX"><i class="fa-solid fa-copy"></i></button><pre id="bibtxt">@misc{chen2026ipeinversephysicsengine,
       title={IPE: Inverse Physics Engine for Video}, 
